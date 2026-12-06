@@ -18,7 +18,6 @@ class JwtServiceImpl(
 ) : JwtService {
 
     override fun generarToken(userDetails: UserDetails): String {
-        println("JWT SECRET = '${jwtProperties.secret}'")
         return generarTokenInterno(emptyMap(), userDetails)
     }
 

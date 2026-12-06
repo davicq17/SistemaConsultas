@@ -190,7 +190,7 @@ O utilizando Gradle:
 
 El proyecto utiliza variables de entorno para evitar almacenar información sensible dentro del código fuente.
 
-Variables requeridas:
+Variables de entorno:
 
 - DB_URL
 - DB_USERNAME
@@ -199,7 +199,7 @@ Variables requeridas:
 - JWT_SECRET
 - JWT_EXPIRATION_MINUTES
 
-Consultar el archivo `.env.example` para conocer el formato esperado.
+Para desarrollo local, `JWT_SECRET` tiene un valor seguro por defecto de más de 32 caracteres, por lo que `./gradlew bootRun` funciona sin configuración adicional. En producción es obligatorio definir `JWT_SECRET` con una clave propia de al menos 32 caracteres. Consultar el archivo `.env.example` para conocer el formato esperado.
 
 ---
 

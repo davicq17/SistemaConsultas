@@ -27,7 +27,9 @@ spring:
         format_sql: true
 
 jwt:
-    secret: ${JWT_SECRET}
+    # Clave solo para desarrollo local. En producción definir JWT_SECRET
+    # con al menos 32 caracteres (256 bits).
+    secret: ${JWT_SECRET:dev_secret_de_al_menos_32_caracteres_123456}
     expiration-minutes: ${JWT_EXPIRATION_MINUTES:30}
 
 server:
