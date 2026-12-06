@@ -8,6 +8,14 @@ spring:
     password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
+    hikari:
+      data-source-properties:
+        # MariaDB reporta versiones superiores a 8.0.3 (p. ej. 13.x) y
+        # Connector/J activa el metadata por INFORMATION_SCHEMA, cuya tabla
+        # KEYWORDS no tiene la columna RESERVED en MariaDB. Fijarlo en false
+        # evita el fallo al iniciar y sigue funcionando con MySQL.
+        useInformationSchema: false
+
   jpa:
     hibernate:
       ddl-auto: ${DDL_AUTO:update}
