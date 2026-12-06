@@ -136,18 +136,16 @@ class NotificacionServiceImpl(
 
     override fun listarNotificaciones(): List<NotificacionResponse> {
         val destinatario = obtenerUsuarioAuth()
-        return  notificacionRepository.findAllByDestinatarioAndTipoOrderByFechaCreacionDesc(
-            destinatario,
-            TipoNotificacion.COMENTARIO
+        return  notificacionRepository.findAllByDestinatarioOrderByFechaCreacionDesc(
+            destinatario
         )
             .map { it.toResponse() }
     }
 
     override fun contarNotificacionesNoLeidas(): Long {
         val destinatario = obtenerUsuarioAuth()
-        return  notificacionRepository.countByDestinatarioAndTipoAndLeidaFalse(
-            destinatario,
-            TipoNotificacion.COMENTARIO)
+        return  notificacionRepository.countByDestinatarioAndLeidaFalse(
+            destinatario)
     }
 
     override fun marcarComoLeida(id: Long): NotificacionResponse {
